@@ -21,11 +21,12 @@
     "zod": "^4.6.7"
   },
   "overrides": {
-    "@hono/node-server": "1.19.15",
+    "@hono/node-server": "2.1.11",
     "body-parser": "2.4.0",
+    "cross-spawn": "7.1.2",
     "fast-uri": "4.2.3",
     "follow-redirects": "1.16.3",
-    "hono": "4.13.13",
+    "hono": "4.13.23",
     "ip-address": "10.7.6",
     "proxy-addr": "2.0.8",
     "qs": "6.17.1"
