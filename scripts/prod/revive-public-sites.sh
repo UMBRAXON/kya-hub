@@ -84,11 +84,13 @@ step_nakus() {
     return
   fi
   if [[ -x "$NAKUS/scripts/nakus-next-singleton.sh" ]]; then
+    # Najprv ľahký restart (kill+start). FORCE build len keď .next chýba / start padne.
     if NAKUS_FORCE_RESTART=1 bash "$NAKUS/scripts/nakus-next-singleton.sh" restart >>"$LOG" 2>&1; then
       note "OK nakus singleton restart (was HTTP $code)"
       ok=$((ok + 1))
     else
-      note "WARN nakus singleton failed — try web:up"
+      note "WARN nakus singleton failed — try web:up (build)"
+      # flock už drží tento skript — žiadny paralelný web:up
       if (cd "$NAKUS" && NAKUS_FORCE_RESTART=1 npm run web:up) >>"$LOG" 2>&1; then
         note "OK nakus web:up"
         ok=$((ok + 1))
@@ -151,6 +153,15 @@ step_probe() {
   probe_url "https://www.klubo.sk/" || true
   probe_url "https://www.umbraxon.xyz/" || true
 }
+
+# Root 2026-12-01: overlapping autoheal+uptime → EADDRINUSE + mid-build wipe .next → HTTP 000.
+# Jeden flock = max 1 revive naraz (druhý exit 0 skip).
+LOCK="${REVIVE_LOCK:-/tmp/kyahub-revive-public-sites.lock}"
+exec 9>"$LOCK"
+if ! flock -n 9; then
+  log "SKIP revive — another instance holds $LOCK"
+  exit 0
+fi
 
 log "======== revive-public-sites START ========"
 step_edge
