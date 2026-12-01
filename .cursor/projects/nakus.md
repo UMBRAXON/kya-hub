@@ -9,7 +9,7 @@
 | **Kontext** | `docs/PROJECT-CONTEXT.md` (START) → `PROJECT-LOG.md` → `npm run pipeline:health` |
 | **Live segmenty** | 22 · +`
 /ustna-voda` (€/ml) · +`/zubna-pasta` · SoT `catalog-categories.ts` · `audit:segment-wiring` |
-| **Pairing** | **2026-11-19 C0 H0 WARN~77** · káva fp-rebuild 29→4 · pack/EAN silence · kids/decaf SoT · root-fix ledger |
+| **Pairing** | **2026-11-27 C0 H0 WARN 0** · EAN = brand+line · Sport≠Black · káva/wipes/pranie split · root-fix ledger |
 | **Eng. štandard** | `root-cause-engineering.mdc` alwaysApply — žiadne náplasti; root pred editom; 2-step pri veľkom prepise |
 | **Deploy UI** | `NAKUS_FORCE_RESTART=1 npm run web:up` (+ auto warmup hubov; `NAKUS_SKIP_WARM=1` skip) |
 | **Engine DB lock** | `catalog/.cron-engine-db.lock` · FIFO fronta do **07:00 UTC** (`lib-engine-lock.sh`) · orphan `.holder` cleanup · ensure 180 s / B2B fd9 7200 · `npm run audit:engine-lock` · watchdog 09:00 |
@@ -20,25 +20,26 @@
 | **Order atribúcia** | `ops:attribute-orders` → jsonl + **TG alert** každých 20 min · eHUB A+B · CJ `/out` + **SKU∩outbound fallback** (`cj_sku_out_match`) · Dognet API + mail |
 | **CEO scorecard** | `ops:ceo-scorecard` · channel×segment×€ + /out + GSC + **product funnel** + demand gaps · pondelok pred weekly · `ceo-weekly-scorecard-latest.json` |
 | **Ops must-track** | `ops:product-performance` · `merchant-scorecard` · `price-position` · `assortment-coverage` · `demand-ledger` · **`ops:cite-ai-order-gaps`** · **`ops:propose-tight-race-cites`** · `/out?rk&src&ps` |
-| **Bing** | **#47** (18.11) · denne 13:30 SK · mix **~70 % Cite + 30 % PDP** · SubmitUrlBatch 100 + **same-day top-up** (`seo:bing-topup`) + TG · `docs/BING-WEBMASTER-API.md` |
-| **GSC** | **#73 OK** (24.11) 11/11 · IndexNow 200 · confirmed **591** |
+| **Bing** | **#53** (25.11) · Cite starve fix: fronta **GSC∩Bing** + hub filler · zajtra #54 ~15 Cite · cron 13:30 SK · `docs/BING-WEBMASTER-API.md` |
+| **GSC** | **#76 pending** (1.12) 5 Cite+6 PDP · hub `gsc-batch-76-2026-12-01` · AI 5/5 · last OK **#75** · confirmed **613** · pick: markOffered až po assert + daily lock write |
 | **IndexNow / Bing** | Po GSC OK: `npm run seo:indexnow:gsc`. Denný Bing API + IndexNow 13:30 SK. Weekly priority cron. Meta desc ≥~150. |
 | **Blog AI** | **`/blog/sto-prani-od-persilu-po-euro-za-pranie`** · `/blog/avivaz-4x-balenie-nie-lacnejsie` · `/blog/bella-happy-before-newborn-vs-new-born` · `/blog/masti-kremy-cena-za-gram` |
-| **Cite Engine** | Standing · huby + pins · umývačka €/umytie · dojčenské €/kg · **index organism** GSC=Bing (rule `nakus-index-organism`) · Dev.to OFF |
-| **AI layer** | MCP **`nakus-mcp@1.3.3`** · CLI `npx nakus-mcp` · sameAs+Glama · GEO pack · Brave/prompt-lab · `docs/AI-MCP.md` |
+| **Cite Engine** | Standing · wave 29.11: Hami 2/3/4 + Splashers 4 + Stop&Protect 3 · organism GSC∩Bing · Dev.to OFF |
+| **AI layer** | MCP **`nakus-mcp@1.3.3`** · awesome-remote **#4258 MERGED** · Glama · GEO · `docs/AI-MCP.md` |
 | **Trading Advisor live** | `/marketing/downloads/trading-advisor-live/` · `npm run trading-advisor:live` · cron 03/09/15/21:15 UTC |
-| **Bing last** | **#52** (23.11) 100 URL · Cite 23 + PDP 77 · API+IndexNow · cron 13:30 SK |
+| **Bing last** | **#53** (25.11) 100 URL · IndexNow 200 · hub `bing-batch-53-2026-11-25` · cron restored |
 | **JSON-LD** | Product snippets: AggregateOffer (+ Cite nested Offer/UnitPrice); **Merchant listings N/A** (2026-11-18) |
 | **Košík** | CJ export **322998** HTTP OK (2026-11-15) · nie 7641542 |
 | **Clean /out** | Scorecard len clean human (null-ref wave) · týždeň 36 out / CVR 8,3 % · cron 06:35 UTC tight-race |
 | **Dev.to** | **OFF** flagged 21.11 · `catalog/ops/.devto-disabled` · po unflag Creapure+Brit Puppy |
 | **PSI home** | Desktop **99/96/96/100** · Mobile **94/96/96/100 · LCP 1,1 s** (17.11; bolo 80 / LCP 5 s) |
-| **Web revive** | `nakus-next-singleton` = len :3002/cwd · revive skip healthy · uptime cooldown 900s (FIX 2026-11-17 crash-loop) |
+| **Web revive** | flock revive + autoheal in-flight (FIX 2026-12-01 stampede) · singleton :3002/cwd · uptime CD 900s |
 | **Káva kapsule** | grams≠ks + NxM + DG dual + beans/form + **multi-ean splits** (19.11) · pairing kava WARN **70** |
 | **HF dataset** | `nakusSK/sk-unit-prices` · **220** rows live (18.11) · cron UTC 07:25 · `seo:hf-push` |
 | **PDP trust UX** | 2026-11-19: Prečo toto · share/WA · Balenie klame · freshness (bez retencie alerts) |
-| **Ďalší krok** | GSC #74 z živej fronty keď owner chce; AI-first Cite loop. |
-| **Answer / AI** | `/odpoved/*` (**201**) · last GSC OK **#62** krmivo · next = fresh na vyžiadanie |
+| **Winter UI** | Sneh + beanie ON · live = CSS overlay (`WINTER_BEANIE_LOCK` −54/76/1/−19) na originál mark + `/brand/winter/hat-beanie.svg` · pack `marketing/templates/winter-edition/` |
+| **Ďalší krok** | Owner GSC #76 Request indexing → „prešli“ → IndexNow. |
+| **Answer / AI** | `/odpoved/*` (**258**) · Hami 2/3/4 + Kendamil cluster · Splashers 4 / Stop&Protect 3 |
 | **chcemplienky** | **OFF 2026-11-09** — crawl bez affiliate; vymazané DB/crawler/export/cron/WAVE1 |
 | **Partner contact** | Denný enrich ≥2 hub segmenty, skip affiliate-onboard (`ops:partner-contact-enrich`) → CSV — bez auto-send |
 | **Site quality** | `ops:site-quality` · autoheal (`nakus_data_recon` + **`nakus_feed_manifest`**) · **`ops:revive-sites`** · PM2 `kya-web-uptime-watch` |
