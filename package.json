@@ -1,7 +1,7 @@
 {
   "name": "kya-hub",
   "version": "1.1.0",
-  "description": "UMBRAXON KYA-Hub — non-custodial, cryptographically-anchored identity and reputation hub for autonomous AI agents. Lightning-paid registration, Ed25519 signatures on canonical payloads, Bitcoin OP_RETURN anchoring (Phase 4), Integrations v1 (discovery + L402 delegation pass), zero-trust 'Know Your Agent' protocol.",
+  "description": "UMBRAXON KYA-Hub \u2014 non-custodial, cryptographically-anchored identity and reputation hub for autonomous AI agents. Lightning-paid registration, Ed25519 signatures on canonical payloads, Bitcoin OP_RETURN anchoring (Phase 4), Integrations v1 (discovery + L402 delegation pass), zero-trust 'Know Your Agent' protocol.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -59,7 +59,7 @@
     "prom-client": "^15.1.3",
     "qrcode": "^1.5.4",
     "tiny-secp256k1": "^2.2.5",
-    "ws": "^8.20.0"
+    "ws": "^8.23.1"
   },
   "overrides": {
     "body-parser": "2.4.0",
