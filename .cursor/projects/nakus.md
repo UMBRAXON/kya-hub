@@ -9,7 +9,7 @@
 | **Kontext** | `docs/PROJECT-CONTEXT.md` (START) → `PROJECT-LOG.md` → `npm run pipeline:health` |
 | **Live segmenty** | 22 · +`
 /ustna-voda` (€/ml) · +`/zubna-pasta` · SoT `catalog-categories.ts` · `audit:segment-wiring` |
-| **Pairing** | **2026-11-27 C0 H0 WARN 0** · EAN = brand+line · Sport≠Black · káva/wipes/pranie split · root-fix ledger |
+| **Pairing** | **2026-12-05 C0 H0 WARN 1** · TrueLife `2x náhradná hlavica` pieces fix · kreatín EAN guard · root-fix ledger |
 | **Eng. štandard** | `root-cause-engineering.mdc` alwaysApply — žiadne náplasti; root pred editom; 2-step pri veľkom prepise |
 | **Deploy UI** | `NAKUS_FORCE_RESTART=1 npm run web:up` (+ auto warmup hubov; `NAKUS_SKIP_WARM=1` skip) |
 | **Engine DB lock** | `catalog/.cron-engine-db.lock` · FIFO fronta do **07:00 UTC** (`lib-engine-lock.sh`) · orphan `.holder` cleanup · ensure 180 s / B2B fd9 7200 · `npm run audit:engine-lock` · watchdog 09:00 |
@@ -21,10 +21,10 @@
 | **CEO scorecard** | `ops:ceo-scorecard` · channel×segment×€ + /out + GSC + **product funnel** + demand gaps · pondelok pred weekly · `ceo-weekly-scorecard-latest.json` |
 | **Ops must-track** | `ops:product-performance` · `merchant-scorecard` · `price-position` · `assortment-coverage` · `demand-ledger` · **`ops:cite-ai-order-gaps`** · **`ops:propose-tight-race-cites`** · `/out?rk&src&ps` |
 | **Bing** | **#53** (25.11) · Cite starve fix: fronta **GSC∩Bing** + hub filler · zajtra #54 ~15 Cite · cron 13:30 SK · `docs/BING-WEBMASTER-API.md` |
-| **GSC** | **#76 pending** (1.12) 5 Cite+6 PDP · hub `gsc-batch-76-2026-12-01` · AI 5/5 · last OK **#75** · confirmed **613** · pick: markOffered až po assert + daily lock write |
+| **GSC** | **#77 OK** · **#77b** náhrada `/p/bambo-core-4` · IndexNow 200 · confirmed **635** · max 1×/24 h |
 | **IndexNow / Bing** | Po GSC OK: `npm run seo:indexnow:gsc`. Denný Bing API + IndexNow 13:30 SK. Weekly priority cron. Meta desc ≥~150. |
 | **Blog AI** | **`/blog/sto-prani-od-persilu-po-euro-za-pranie`** · `/blog/avivaz-4x-balenie-nie-lacnejsie` · `/blog/bella-happy-before-newborn-vs-new-born` · `/blog/masti-kremy-cena-za-gram` |
-| **Cite Engine** | Standing · wave 29.11: Hami 2/3/4 + Splashers 4 + Stop&Protect 3 · organism GSC∩Bing · Dev.to OFF |
+| **Cite Engine** | Standing · capsule ≤150 · sprint `COMMUNITY-SPRINT-14D` · **Balenie klame PREVIEW** `/preview/balenie-klame` (nie live) · organism GSC∩Bing · Dev.to OFF |
 | **AI layer** | MCP **`nakus-mcp@1.3.3`** · awesome-remote **#4258 MERGED** · Glama · GEO · `docs/AI-MCP.md` |
 | **Trading Advisor live** | `/marketing/downloads/trading-advisor-live/` · `npm run trading-advisor:live` · cron 03/09/15/21:15 UTC |
 | **Bing last** | **#53** (25.11) 100 URL · IndexNow 200 · hub `bing-batch-53-2026-11-25` · cron restored |
@@ -33,12 +33,17 @@
 | **Clean /out** | Scorecard len clean human (null-ref wave) · týždeň 36 out / CVR 8,3 % · cron 06:35 UTC tight-race |
 | **Dev.to** | **OFF** flagged 21.11 · `catalog/ops/.devto-disabled` · po unflag Creapure+Brit Puppy |
 | **PSI home** | Desktop **99/96/96/100** · Mobile **94/96/96/100 · LCP 1,1 s** (17.11; bolo 80 / LCP 5 s) |
-| **Web revive** | flock revive + autoheal in-flight (FIX 2026-12-01 stampede) · singleton :3002/cwd · uptime CD 900s |
-| **Káva kapsule** | grams≠ks + NxM + DG dual + beans/form + **multi-ean splits** (19.11) · pairing kava WARN **70** |
+| **Web revive** | flock + in-flight · **origin loopback gate** (FIX 2026-12-02) · **fd 9 close pred nohup** (FIX 2026-12-05 lock leak) · singleton :3002 · CD 900s |
+| **Káva kapsule** | grams≠ks + NxM + DG dual + beans/form + multi-ean · **Coffeein house** Italy↔Košík · **GLS/AlzaBox zdarma do 6.12** · pairing kava WARN **70** |
 | **HF dataset** | `nakusSK/sk-unit-prices` · **220** rows live (18.11) · cron UTC 07:25 · `seo:hf-push` |
 | **PDP trust UX** | 2026-11-19: Prečo toto · share/WA · Balenie klame · freshness (bez retencie alerts) |
+| **Mobile UX** | Search portal + `nk-header__end` · Dr.Max CF: EAN-safe rescue + direct img bypass (2026-12-01) |
 | **Winter UI** | Sneh + beanie ON · live = CSS overlay (`WINTER_BEANIE_LOCK` −54/76/1/−19) na originál mark + `/brand/winter/hat-beanie.svg` · pack `marketing/templates/winter-edition/` |
-| **Ďalší krok** | Owner GSC #76 Request indexing → „prešli“ → IndexNow. |
+| **RajaPack** | **LIVE** CJ **325792** · papier 6 · `/papier` · ship 10/200 € bez DPH · cron 04:26 |
+| **WhitePress PR** | **dogee.sk locked** (owner 2026-12-03) · WP id **26512** · ~€30,80 · krmivo €/kg → `/krmivo` · brief `docs/marketing/PR-LINKBUILDING-BRIEF.md` |
+| **Nov 2026 review** | 8 ord · €18,90 · AI 6/8 · GSC 2/270 · Bing 1/48 · confirmed 377→613 · Cite 208→257 · canvas `nakus-november-2026-review` |
+| **Ďalší krok** | Dogee WP draft+order (vynechané dnes) · owner GSC hot Cite z fronty · Pilulka feed URL. |
+| **Share short link** | `https://www.nakus.sk/sh` → UTM `hr/mail/k26` (302) |
 | **Answer / AI** | `/odpoved/*` (**258**) · Hami 2/3/4 + Kendamil cluster · Splashers 4 / Stop&Protect 3 |
 | **chcemplienky** | **OFF 2026-11-09** — crawl bez affiliate; vymazané DB/crawler/export/cron/WAVE1 |
 | **Partner contact** | Denný enrich ≥2 hub segmenty, skip affiliate-onboard (`ops:partner-contact-enrich`) → CSV — bez auto-send |

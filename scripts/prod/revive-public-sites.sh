@@ -85,13 +85,14 @@ step_nakus() {
   fi
   if [[ -x "$NAKUS/scripts/nakus-next-singleton.sh" ]]; then
     # Najprv ľahký restart (kill+start). FORCE build len keď .next chýba / start padne.
-    if NAKUS_FORCE_RESTART=1 bash "$NAKUS/scripts/nakus-next-singleton.sh" restart >>"$LOG" 2>&1; then
+    # Root 2026-12-05: deti nesmú dediť flock fd 9 (long-lived npm → revive SKIP forever).
+    if (exec 9>&-; NAKUS_FORCE_RESTART=1 bash "$NAKUS/scripts/nakus-next-singleton.sh" restart) >>"$LOG" 2>&1; then
       note "OK nakus singleton restart (was HTTP $code)"
       ok=$((ok + 1))
     else
       note "WARN nakus singleton failed — try web:up (build)"
-      # flock už drží tento skript — žiadny paralelný web:up
-      if (cd "$NAKUS" && NAKUS_FORCE_RESTART=1 npm run web:up) >>"$LOG" 2>&1; then
+      # flock drží parent; child web:up/start bez fd 9
+      if (exec 9>&-; cd "$NAKUS" && NAKUS_FORCE_RESTART=1 npm run web:up) >>"$LOG" 2>&1; then
         note "OK nakus web:up"
         ok=$((ok + 1))
       else
@@ -135,14 +136,19 @@ step_klubo() {
 
 probe_url() {
   local url="$1"
-  local code
-  code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time "$PROBE_TIMEOUT" -L "$url" 2>/dev/null || echo 000)
-  if [[ "$code" =~ ^2|^3 ]]; then
+  local code ec
+  # Root 2026-12-02: `$(curl … || echo 000)` pri timeout po HTTP 200 → "200000" (false OK).
+  code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time "$PROBE_TIMEOUT" -L "$url" 2>/dev/null)
+  ec=$?
+  if [[ "$ec" -ne 0 || -z "$code" ]]; then
+    code="000"
+  fi
+  if [[ "$code" =~ ^[23][0-9][0-9]$ ]]; then
     note "PROBE OK $url → HTTP $code"
     ok=$((ok + 1))
     return 0
   fi
-  note "PROBE FAIL $url → HTTP $code"
+  note "PROBE FAIL $url → HTTP $code (curl_exit=$ec)"
   fail=$((fail + 1))
   return 1
 }
