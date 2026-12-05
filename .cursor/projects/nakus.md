@@ -24,7 +24,7 @@
 | **GSC** | **#77 OK** · **#77b** náhrada `/p/bambo-core-4` · IndexNow 200 · confirmed **635** · max 1×/24 h |
 | **IndexNow / Bing** | Po GSC OK: `npm run seo:indexnow:gsc`. Denný Bing API + IndexNow 13:30 SK. Weekly priority cron. Meta desc ≥~150. |
 | **Blog AI** | **`/blog/sto-prani-od-persilu-po-euro-za-pranie`** · `/blog/avivaz-4x-balenie-nie-lacnejsie` · `/blog/bella-happy-before-newborn-vs-new-born` · `/blog/masti-kremy-cena-za-gram` |
-| **Cite Engine** | Standing · capsule ≤150 · sprint `COMMUNITY-SPRINT-14D` · **Balenie klame PREVIEW** `/preview/balenie-klame` (nie live) · organism GSC∩Bing · Dev.to OFF |
+| **Cite Engine** | Standing · capsule ≤150 · hub pages OK · demand bridge **sr-only** (AI strip len pri session) · Balenie klame PREVIEW · organism GSC∩Bing |
 | **AI layer** | MCP **`nakus-mcp@1.3.3`** · awesome-remote **#4258 MERGED** · Glama · GEO · `docs/AI-MCP.md` |
 | **Trading Advisor live** | `/marketing/downloads/trading-advisor-live/` · `npm run trading-advisor:live` · cron 03/09/15/21:15 UTC |
 | **Bing last** | **#53** (25.11) 100 URL · IndexNow 200 · hub `bing-batch-53-2026-11-25` · cron restored |
