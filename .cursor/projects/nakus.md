@@ -21,10 +21,10 @@
 | **CEO scorecard** | `ops:ceo-scorecard` · channel×segment×€ + /out + GSC + **product funnel** + demand gaps · pondelok pred weekly · `ceo-weekly-scorecard-latest.json` |
 | **Ops must-track** | `ops:product-performance` · `merchant-scorecard` · `price-position` · `assortment-coverage` · `demand-ledger` · **`ops:cite-ai-order-gaps`** · **`ops:propose-tight-race-cites`** · `/out?rk&src&ps` |
 | **Bing** | **#53** (25.11) · Cite starve fix: fronta **GSC∩Bing** + hub filler · zajtra #54 ~15 Cite · cron 13:30 SK · `docs/BING-WEBMASTER-API.md` |
-| **GSC** | **#77 OK** · **#77b** náhrada `/p/bambo-core-4` · IndexNow 200 · confirmed **635** · max 1×/24 h |
+| **GSC** | **#78 OK** (6.12) · IndexNow 200 · confirmed **647** · max 1×/24 h · ďalší batch až 7.12+ |
 | **IndexNow / Bing** | Po GSC OK: `npm run seo:indexnow:gsc`. Denný Bing API + IndexNow 13:30 SK. Weekly priority cron. Meta desc ≥~150. |
 | **Blog AI** | **`/blog/sto-prani-od-persilu-po-euro-za-pranie`** · `/blog/avivaz-4x-balenie-nie-lacnejsie` · `/blog/bella-happy-before-newborn-vs-new-born` · `/blog/masti-kremy-cena-za-gram` |
-| **Cite Engine** | Standing · capsule ≤150 · hub pages OK · demand bridge **sr-only** (AI strip len pri session) · Balenie klame PREVIEW · organism GSC∩Bing |
+| **Cite Engine** | **313** defs · krmivo **111** (dry multi≥8 = 100 %, 6.12) · hub pages OK · demand bridge sr-only · organism GSC∩Bing |
 | **AI layer** | MCP **`nakus-mcp@1.3.3`** · awesome-remote **#4258 MERGED** · Glama · GEO · `docs/AI-MCP.md` |
 | **Trading Advisor live** | `/marketing/downloads/trading-advisor-live/` · `npm run trading-advisor:live` · cron 03/09/15/21:15 UTC |
 | **Bing last** | **#53** (25.11) 100 URL · IndexNow 200 · hub `bing-batch-53-2026-11-25` · cron restored |
