@@ -48,6 +48,7 @@
 | **chcemplienky** | **OFF 2026-11-09** — crawl bez affiliate; vymazané DB/crawler/export/cron/WAVE1 |
 | **Partner contact** | Denný enrich ≥2 hub segmenty, skip affiliate-onboard (`ops:partner-contact-enrich`) → CSV — bez auto-send |
 | **Site quality** | `ops:site-quality` · autoheal (`nakus_data_recon` + **`nakus_feed_manifest`**) · **`ops:revive-sites`** · PM2 `kya-web-uptime-watch` |
+| **Improvement Bot** | `ops:improvement-bot` · cron **07:10 UTC** · diery→root fix + tech radar · `catalog/ops/improvement-bot-latest.md` · TG digest |
 | **Data recon ack** | Potvrdený feed shrink → `catalog/ops/data-recon-ack.json` (bez 2. Telegramu) · ingest shrink-guard `<60%` |
 | **Feed RAW shrink** | `snapshot:feed-manifest` · skip `NaKus rebuild` · autoheal `nakus_feed_manifest` (nie unknown) |
 | **Free-ship filler** | PDP (+ hub offer table) same-merchant tip · **nie** `/odpoved/*` / blog · analytics → denný Telegram |
