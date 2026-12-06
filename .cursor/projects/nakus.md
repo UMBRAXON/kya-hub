@@ -33,7 +33,7 @@
 | **Clean /out** | Scorecard len clean human (null-ref wave) · týždeň 36 out / CVR 8,3 % · cron 06:35 UTC tight-race |
 | **Dev.to** | **OFF** flagged 21.11 · `catalog/ops/.devto-disabled` · po unflag Creapure+Brit Puppy |
 | **PSI home** | Desktop **99/96/96/100** · Mobile **94/96/96/100 · LCP 1,1 s** (17.11; bolo 80 / LCP 5 s) |
-| **Web revive** | flock + in-flight · **origin loopback gate** (FIX 2026-12-02) · **fd 9 close pred nohup** (FIX 2026-12-05 lock leak) · singleton :3002 · CD 900s |
+| **Web revive** | **lifecycle lock** `nakus-web-lifecycle.sh` (FIX 2026-12-06 mid-wipe stampede) · revive SKIP+DOWN→exit 75 · fd 9/8 close · origin gate · CD 900s |
 | **Káva kapsule** | grams≠ks + NxM + DG dual + beans/form + multi-ean · **Coffeein house** Italy↔Košík · **GLS/AlzaBox zdarma do 6.12** · pairing kava WARN **70** |
 | **HF dataset** | `nakusSK/sk-unit-prices` · **220** rows live (18.11) · cron UTC 07:25 · `seo:hf-push` |
 | **PDP trust UX** | 2026-11-19: Prečo toto · share/WA · Balenie klame · freshness (bez retencie alerts) |

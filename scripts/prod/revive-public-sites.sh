@@ -83,22 +83,31 @@ step_nakus() {
     ok=$((ok + 1))
     return
   fi
-  if [[ -x "$NAKUS/scripts/nakus-next-singleton.sh" ]]; then
-    # Najprv ľahký restart (kill+start). FORCE build len keď .next chýba / start padne.
-    # Root 2026-12-05: deti nesmú dediť flock fd 9 (long-lived npm → revive SKIP forever).
+  local life="$NAKUS/scripts/nakus-web-lifecycle.sh"
+  if [[ -x "$life" ]]; then
+    # Root 2026-12-06: lifecycle lock serializuje build+start (nie mid-wipe `.next`).
+    # Deti nesmú dediť revive flock fd 9.
+    if (exec 9>&-; bash "$life" restart) >>"$LOG" 2>&1; then
+      note "OK nakus lifecycle restart (was HTTP $code)"
+      ok=$((ok + 1))
+    else
+      note "WARN nakus lifecycle restart failed — build-restart"
+      if (exec 9>&-; bash "$life" build-restart) >>"$LOG" 2>&1; then
+        note "OK nakus lifecycle build-restart"
+        ok=$((ok + 1))
+      else
+        note "FAIL nakus lifecycle build-restart"
+        fail=$((fail + 1))
+      fi
+    fi
+  elif [[ -x "$NAKUS/scripts/nakus-next-singleton.sh" ]]; then
+    note "WARN lifecycle missing — fallback singleton"
     if (exec 9>&-; NAKUS_FORCE_RESTART=1 bash "$NAKUS/scripts/nakus-next-singleton.sh" restart) >>"$LOG" 2>&1; then
       note "OK nakus singleton restart (was HTTP $code)"
       ok=$((ok + 1))
     else
-      note "WARN nakus singleton failed — try web:up (build)"
-      # flock drží parent; child web:up/start bez fd 9
-      if (exec 9>&-; cd "$NAKUS" && NAKUS_FORCE_RESTART=1 npm run web:up) >>"$LOG" 2>&1; then
-        note "OK nakus web:up"
-        ok=$((ok + 1))
-      else
-        note "FAIL nakus web:up"
-        fail=$((fail + 1))
-      fi
+      note "FAIL nakus singleton"
+      fail=$((fail + 1))
     fi
   else
     note "SKIP nakus singleton missing"
@@ -161,13 +170,64 @@ step_probe() {
 }
 
 # Root 2026-12-01: overlapping autoheal+uptime → EADDRINUSE + mid-build wipe .next → HTTP 000.
-# Jeden flock = max 1 revive naraz (druhý exit 0 skip).
+# Jeden flock = max 1 revive naraz.
+# Root 2026-12-06: SKIP pri origin DOWN ≠ exit 0 (autoheal myslel OK) → exit 75 TEMPFAIL.
 LOCK="${REVIVE_LOCK:-/tmp/kyahub-revive-public-sites.lock}"
+LOCK_META="${REVIVE_LOCK_META:-/tmp/kyahub-revive-public-sites.meta}"
+REVIVE_STALE_SEC="${REVIVE_STALE_SEC:-900}"
+
+write_revive_meta() {
+  printf 'pid=%s\nstarted_at=%s\n' "$$" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >"$LOCK_META"
+}
+clear_revive_meta() {
+  rm -f "$LOCK_META"
+}
+break_stale_revive_lock() {
+  [[ -f "$LOCK_META" ]] || return 1
+  local pid started now started_s age
+  pid=$(awk -F= '/^pid=/{print $2}' "$LOCK_META" 2>/dev/null || true)
+  started=$(awk -F= '/^started_at=/{print $2}' "$LOCK_META" 2>/dev/null || true)
+  if [[ -n "${pid:-}" ]] && kill -0 "$pid" 2>/dev/null; then
+    now=$(date -u +%s)
+    started_s=$(date -u -d "${started:-}" +%s 2>/dev/null || echo 0)
+    age=$((now - started_s))
+    if [[ "$age" -gt "$REVIVE_STALE_SEC" ]]; then
+      log "STALE revive lock pid=$pid age=${age}s — kill holder"
+      kill "$pid" 2>/dev/null || true
+      sleep 1
+      kill -9 "$pid" 2>/dev/null || true
+      clear_revive_meta
+      return 0
+    fi
+    return 1
+  fi
+  log "STALE revive lock — holder dead — clear meta"
+  clear_revive_meta
+  return 0
+}
+origin_health_ok() {
+  local code
+  code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 5 \
+    "http://127.0.0.1:3002/api/health" 2>/dev/null || echo 000)
+  [[ "$code" =~ ^2 ]]
+}
+
 exec 9>"$LOCK"
 if ! flock -n 9; then
-  log "SKIP revive — another instance holds $LOCK"
-  exit 0
+  if break_stale_revive_lock && flock -n 9; then
+    log "OK took revive lock after stale break"
+  else
+    log "SKIP revive — another instance holds $LOCK"
+    if origin_health_ok; then
+      log "SKIP ok — origin :3002 healthy"
+      exit 0
+    fi
+    log "SKIP fail — origin DOWN while lock held (exit 75)"
+    exit 75
+  fi
 fi
+write_revive_meta
+trap 'clear_revive_meta' EXIT
 
 log "======== revive-public-sites START ========"
 step_edge
