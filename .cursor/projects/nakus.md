@@ -42,7 +42,7 @@
 | **RajaPack** | **LIVE** CJ **325792** · papier 6 · `/papier` · ship 10/200 € bez DPH · cron 04:26 |
 | **WhitePress PR** | **dogee.sk locked** (owner 2026-12-03) · WP id **26512** · ~€30,80 · krmivo €/kg → `/krmivo` · brief `docs/marketing/PR-LINKBUILDING-BRIEF.md` |
 | **Nov 2026 review** | 8 ord · €18,90 · AI 6/8 · GSC 2/270 · Bing 1/48 · confirmed 377→613 · Cite 208→257 · canvas `nakus-november-2026-review` |
-| **Ďalší krok** | Dogee WP draft+order (vynechané dnes) · owner GSC hot Cite z fronty · Pilulka feed URL. |
+| **Ďalší krok** | **Pilulka:** reálny CJ XML do `NAKUS_FEED_URL_PILULKA` (teraz placeholder) · residual Animonda null-EAN→wrong GTIN · Dogee WP. |
 | **Share short link** | `https://www.nakus.sk/sh` → UTM `hr/mail/k26` (302) |
 | **Answer / AI** | `/odpoved/*` (**258**) · Hami 2/3/4 + Kendamil cluster · Splashers 4 / Stop&Protect 3 |
 | **chcemplienky** | **OFF 2026-11-09** — crawl bez affiliate; vymazané DB/crawler/export/cron/WAVE1 |
