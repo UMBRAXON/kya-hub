@@ -6,7 +6,9 @@
 | **Live** | `www.nakus.sk` → Next `:3002` (homepage = porovnávač, nie Vite) |
 | **North star** | **Monopol:** €/kus·€/kg·€/pranie + doprava (landed). Heureka = cena balenia. Nie klon. Rule `nakus-unit-monopoly.mdc` |
 | **Dáta** | XML first; scraping fallback |
-| **Kontext** | `docs/PROJECT-CONTEXT.md` (START) → `PROJECT-LOG.md` → `npm run pipeline:health` |
+| **Lead Cortex** | **V4 close loop** · ROOT GATE + `ops:lead-root:close` · `ops:lead-brief` · cron 07:20 UTC · `docs/LEAD-CORTEX.md` |
+| **Disk** | `docs/ops/DISK-RECLAIM.md` · `disk:status` / `disk:cleanup` · watch ≥80 % |
+| **Kontext** | Lead brief (+ cases) → `PROJECT-CONTEXT` → `PROJECT-LOG` → `pipeline:health` |
 | **Live segmenty** | 22 · +`
 /ustna-voda` (€/ml) · +`/zubna-pasta` · SoT `catalog-categories.ts` · `audit:segment-wiring` |
 | **Pairing** | **2026-12-05 C0 H0 WARN 1** · TrueLife `2x náhradná hlavica` pieces fix · kreatín EAN guard · root-fix ledger |
@@ -20,20 +22,21 @@
 | **Order atribúcia** | `ops:attribute-orders` → jsonl + **TG alert** každých 20 min · eHUB A+B · CJ `/out` + **SKU∩outbound fallback** (`cj_sku_out_match`) · Dognet API + mail |
 | **CEO scorecard** | `ops:ceo-scorecard` · channel×segment×€ + /out + GSC + **product funnel** + demand gaps · pondelok pred weekly · `ceo-weekly-scorecard-latest.json` |
 | **Ops must-track** | `ops:product-performance` · `merchant-scorecard` · `price-position` · `assortment-coverage` · `demand-ledger` · **`ops:cite-ai-order-gaps`** · **`ops:propose-tight-race-cites`** · `/out?rk&src&ps` |
-| **Bing** | **#53** (25.11) · Cite starve fix: fronta **GSC∩Bing** + hub filler · zajtra #54 ~15 Cite · cron 13:30 SK · `docs/BING-WEBMASTER-API.md` |
-| **GSC** | **#78 OK** (6.12) · IndexNow 200 · confirmed **647** · max 1×/24 h · ďalší batch až 7.12+ |
+| **Bing** | Auto denný OK · last **#67** (09.12) 100 URL · IndexNow 200 · cron 13:30 SK · `docs/BING-WEBMASTER-API.md` |
+| **GSC** | **#79 OK** · confirmed **658** · **#80 ready** `do_on=11.12` hub `gsc-batch-80-2026-12-10` (Ariel powder+protein PDP) · max 1×/24 h |
 | **IndexNow / Bing** | Po GSC OK: `npm run seo:indexnow:gsc`. Denný Bing API + IndexNow 13:30 SK. Weekly priority cron. Meta desc ≥~150. |
 | **Blog AI** | **`/blog/sto-prani-od-persilu-po-euro-za-pranie`** · `/blog/avivaz-4x-balenie-nie-lacnejsie` · `/blog/bella-happy-before-newborn-vs-new-born` · `/blog/masti-kremy-cena-za-gram` |
-| **Cite Engine** | **331** defs · AI bombs + **ChatGPT PDP→Cite 307** (middleware map) · `ops:cite-ai-fetch-gaps` · organism GSC∩Bing |
-| **AI layer** | MCP **`nakus-mcp@1.3.3`** · awesome-remote **#4258 MERGED** · Glama · GEO · `docs/AI-MCP.md` |
+| **Cite Engine** | **364** defs · tight-race **+14** (2026-12-10) · AI-fetch gaps 0 · `ops:propose-tight-race-cites` · organism GSC∩Bing |
+| **AI layer** | MCP **`nakus-mcp@1.3.3`** · Glama connector Healthy · servers Dockerfile `0d9bb0d` (owner Add Server) · Cite **342** · awesome-remote #4258 · `docs/AI-MCP.md` |
 | **Trading Advisor live** | `/marketing/downloads/trading-advisor-live/` · `npm run trading-advisor:live` · cron 03/09/15/21:15 UTC |
-| **Bing last** | **#53** (25.11) 100 URL · IndexNow 200 · hub `bing-batch-53-2026-11-25` · cron restored |
+| **Bing last** | **#67** (09.12) 100 URL · IndexNow 200 · hub `bing-batch-67-2026-12-09` · #68 dnes 13:30 SK |
 | **JSON-LD** | Product snippets: AggregateOffer (+ Cite nested Offer/UnitPrice); **Merchant listings N/A** (2026-11-18) |
 | **Košík** | CJ export **322998** HTTP OK (2026-11-15) · nie 7641542 |
 | **Clean /out** | Scorecard len clean human (null-ref wave) · týždeň 36 out / CVR 8,3 % · cron 06:35 UTC tight-race |
 | **Dev.to** | **OFF** flagged 21.11 · `catalog/ops/.devto-disabled` · po unflag Creapure+Brit Puppy |
 | **PSI home** | Desktop **99/96/96/100** · Mobile **94/96/96/100 · LCP 1,1 s** (17.11; bolo 80 / LCP 5 s) |
-| **Web revive** | **lifecycle lock** `nakus-web-lifecycle.sh` (FIX 2026-12-06 mid-wipe stampede) · revive SKIP+DOWN→exit 75 · fd 9/8 close · origin gate · CD 900s |
+| **Web revive** | lifecycle lock · health=**/api/health** · build last-resort · revive busy ≠ healWeb · ROOT 2026-12-09 |
+| **Mem / OOM** | NaKus heap **2048** + `oom_adj=-800` · hub PM2 **2800M**/heap 2560 · bitcoind **3.5G** (`opt-kya-memcap`) · swap **4G** · mem-pressure */15+@reboot |
 | **Káva kapsule** | grams≠ks + NxM + DG dual + beans/form + multi-ean · **Coffeein house** Italy↔Košík · **GLS/AlzaBox zdarma do 6.12** · pairing kava WARN **70** |
 | **HF dataset** | `nakusSK/sk-unit-prices` · **220** rows live (18.11) · cron UTC 07:25 · `seo:hf-push` |
 | **PDP trust UX** | 2026-11-19: Prečo toto · share/WA · Balenie klame · freshness (bez retencie alerts) |
@@ -42,13 +45,19 @@
 | **RajaPack** | **LIVE** CJ **325792** · papier 6 · `/papier` · ship 10/200 € bez DPH · cron 04:26 |
 | **WhitePress PR** | **dogee.sk locked** (owner 2026-12-03) · WP id **26512** · ~€30,80 · krmivo €/kg → `/krmivo` · brief `docs/marketing/PR-LINKBUILDING-BRIEF.md` |
 | **Nov 2026 review** | 8 ord · €18,90 · AI 6/8 · GSC 2/270 · Bing 1/48 · confirmed 377→613 · Cite 208→257 · canvas `nakus-november-2026-review` |
-| **Ďalší krok** | **Pilulka:** reálny CJ XML do `NAKUS_FEED_URL_PILULKA` (teraz placeholder) · residual Animonda null-EAN→wrong GTIN · Dogee WP. |
+| **Carnilove** | **LIVE** 2026-12-09 · eHUB `a82b409e` · ship 40€ / Packeta 2€≤15kg / PPL 4€≤31kg · split_over_max · filter brand=carnilove |
+| **Demand match** | `lib-demand-cite-match.cjs` — pin/landing/noise; covered≠propose_cite (2026-12-10) |
+| **Ďalší krok** | GSC #80 zajtra · Dogee WP |
+| **Pilulka** | **OFF 2026-12-06** — aff zamietnutý; purge secrets/shops/DB/partner/wave1; tombstone `DATA-SOURCES-PILULKA.md` |
+| **Krmivo null-EAN** | **2026-12-06** — nikdy na `krmivo-ean-*`; infer/detach → `krmivo-fp-…-uNn` · export **28856** |
 | **Share short link** | `https://www.nakus.sk/sh` → UTM `hr/mail/k26` (302) |
 | **Answer / AI** | `/odpoved/*` (**258**) · Hami 2/3/4 + Kendamil cluster · Splashers 4 / Stop&Protect 3 |
 | **chcemplienky** | **OFF 2026-11-09** — crawl bez affiliate; vymazané DB/crawler/export/cron/WAVE1 |
 | **Partner contact** | Denný enrich ≥2 hub segmenty, skip affiliate-onboard (`ops:partner-contact-enrich`) → CSV — bez auto-send |
 | **Site quality** | `ops:site-quality` · autoheal (`nakus_data_recon` + **`nakus_feed_manifest`**) · **`ops:revive-sites`** · PM2 `kya-web-uptime-watch` |
-| **Improvement Bot** | `ops:improvement-bot` · cron **07:10 UTC** · diery→root fix + tech radar · `catalog/ops/improvement-bot-latest.md` · TG digest |
+| **Improvement Bot** | `ops:improvement-bot` · cron **07:10 UTC** · **propose-only** · fronta `improvement-bot-queue.json` + sessionStart · pamäť stuck · **TG len critical** |
+| **Knowledge Hat** | `ops:knowledge-hat` · cron **každých 4 h** · AI/marketing/SEO allowlist → `catalog/ops/knowledge-hat/` · propose-only |
+| **Outreach krmivo** | **143** unikátnych SK mailov · hub `/marketing/downloads/outreach-krmivo-orgs-sk-v1/` · text neskôr |
 | **Data recon ack** | Potvrdený feed shrink → `catalog/ops/data-recon-ack.json` (bez 2. Telegramu) · ingest shrink-guard `<60%` |
 | **Feed RAW shrink** | `snapshot:feed-manifest` · skip `NaKus rebuild` · autoheal `nakus_feed_manifest` (nie unknown) |
 | **Free-ship filler** | PDP (+ hub offer table) same-merchant tip · **nie** `/odpoved/*` / blog · analytics → denný Telegram |
@@ -59,7 +68,7 @@
 | **Geo analytics** | page_view → **DB-IP** city MMDB + geoip-lite fallback (bez IP) · `geo:update-db` · TG Otvorili (Cite/utm_term) |
 | **Order metriky** | time_to_buy · cheapest · landing · returning · search · device · segment · geo · CJ/Dognet · `affiliate-orders.jsonl` |
 | **SEO URL pick** | **Povinné** `audit:seo-index-fresh` · `seo:gsc-fresh` (Cite-first z `gsc-priority-queue.json`) · `seo:gsc-queue:build` · `seo:bing-fresh` |
-| **Brit feed** | Merchant XML 404 · site rebuild brit.pet/sk · **SKU→EAN** `catalog/brit-sku-ean.json` (~66 %) v `brit:sync` · live ceny OK |
+| **Brit feed** | **Mergado LIVE** 2026-12-09 · 512 offers / 465 SKU · 98 % GTIN · eHUB `208b76df` · EN product_type filter ROOT FIX |
 | **Session** | 2026-10-27 · sync OK · `pipeline:health` healthy |
 | **Košík feed** | Owner ZIP 2026-10-26 OK (15635) · CJ advertiser **7641542** ZIP ešte 404 · local fallback · `docs/DATA-SOURCES-KOSIK.md` |
 | **Ďalšia session** | GSC #57 reveal · SERP snippet live (plienky/protein/krmivo/Cite) · Meta #004 · Košík ZIP |
