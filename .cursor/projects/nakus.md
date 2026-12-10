@@ -6,8 +6,8 @@
 | **Live** | `www.nakus.sk` → Next `:3002` (homepage = porovnávač, nie Vite) |
 | **North star** | **Monopol:** €/kus·€/kg·€/pranie + doprava (landed). Heureka = cena balenia. Nie klon. Rule `nakus-unit-monopoly.mdc` |
 | **Dáta** | XML first; scraping fallback |
-| **Lead Cortex** | **V4 close loop** · ROOT GATE + `ops:lead-root:close` · `ops:lead-brief` · cron 07:20 UTC · `docs/LEAD-CORTEX.md` |
-| **Disk** | `docs/ops/DISK-RECLAIM.md` · `disk:status` / `disk:cleanup` · watch ≥80 % |
+| **Lead Cortex** | **V4** · ROOT GATE · **W_policy registry** (`ops:lead-policy`) · `ops:lead-brief` · cron 07:20 · `LEAD-CORTEX.md` |
+| **Disk** | Auto mop ≥**80 %** · denný cleanup 05:45 · policy v W_policy · `DISK-RECLAIM.md` |
 | **Kontext** | Lead brief (+ cases) → `PROJECT-CONTEXT` → `PROJECT-LOG` → `pipeline:health` |
 | **Live segmenty** | 22 · +`
 /ustna-voda` (€/ml) · +`/zubna-pasta` · SoT `catalog-categories.ts` · `audit:segment-wiring` |
