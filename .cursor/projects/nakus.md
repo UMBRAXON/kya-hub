@@ -35,7 +35,7 @@
 | **Clean /out** | Scorecard len clean human (null-ref wave) · týždeň 36 out / CVR 8,3 % · cron 06:35 UTC tight-race |
 | **Dev.to** | **OFF** flagged 21.11 · `catalog/ops/.devto-disabled` · po unflag Creapure+Brit Puppy |
 | **PSI home** | Desktop **99/96/96/100** · Mobile **94/96/96/100 · LCP 1,1 s** (17.11; bolo 80 / LCP 5 s) |
-| **Web revive** | lifecycle lock · health=**/api/health** · build last-resort · revive busy ≠ healWeb · ROOT 2026-12-09 |
+| **Web revive** | light **/api/health** (bez DB; counts=/api/stats) · gate 12s · peer lock exit 0 · NIKDY `/`/`/protein` · ROOT 2026-12-10 |
 | **Mem / OOM** | NaKus heap **2048** + `oom_adj=-800` · hub PM2 **2800M**/heap 2560 · bitcoind **3.5G** (`opt-kya-memcap`) · swap **4G** · mem-pressure */15+@reboot |
 | **Káva kapsule** | grams≠ks + NxM + DG dual + beans/form + multi-ean · **Coffeein house** Italy↔Košík · **GLS/AlzaBox zdarma do 6.12** · pairing kava WARN **70** |
 | **HF dataset** | `nakusSK/sk-unit-prices` · **220** rows live (18.11) · cron UTC 07:25 · `seo:hf-push` |

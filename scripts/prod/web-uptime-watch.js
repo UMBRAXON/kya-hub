@@ -195,6 +195,45 @@ async function probe(targetUrl) {
   }
 }
 
+/** Loopback origin — public CF/DNS timeout ≠ mŕtvy Next (2026-12-02). */
+async function probeLoopback(url, timeoutMs = 12000) {
+  const started = Date.now();
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: ac.signal,
+      headers: { 'User-Agent': 'UMBRAXON-KYA-uptime-watch/2.0 (+loopback)' },
+    });
+    clearTimeout(timer);
+    return {
+      ok: res.status >= 200 && res.status < 400,
+      status: res.status,
+      ms: Date.now() - started,
+    };
+  } catch (e) {
+    clearTimeout(timer);
+    return {
+      ok: false,
+      status: null,
+      ms: Date.now() - started,
+      error: e && e.message ? e.message : String(e),
+    };
+  }
+}
+
+async function anyOriginDown() {
+  // ROOT 2026-12-10: revive kvôli NaKus false-down nesmie spúšťať klubo
+  // login timeout. NaKus SoT = :3002/api/health. Klubo = :3010/login oddelene.
+  const checks = await Promise.all([
+    probeLoopback('http://127.0.0.1:3002/api/health'),
+    probeLoopback('http://127.0.0.1:3010/login'),
+  ]);
+  return { nakus: !checks[0].ok, klubo: !checks[1].ok, any: checks.some((c) => !c.ok) };
+}
+
 async function checkOne(url, st) {
   const site = { ...defaultSiteState(), ...(st.sites[url] || {}) };
   const result = await probe(url);
@@ -271,11 +310,31 @@ async function main() {
 
   // Majority fail OR confirmed DOWN — full revive (s cooldown).
   // Jeden flaky site (umbraxon) už NEspúšťa revive každých 2 min.
+  // Root 2026-12-02: majority public timeout pri zdravých loopback origin → len edge, nie revive.
   if (failCount >= Math.ceil(urls.length / 2) || confirmedDown) {
-    if (tryRevivePublicSites(`probe-fails=${failCount};confirmed=${confirmedDown}`, st)) {
+    const origins = await anyOriginDown();
+    // Revive len keď loopback origin skutočne DOWN — nie keď len public `/` timeout.
+    if (!origins.any && !confirmedDown) {
+      console.log(
+        `[web-uptime] public majority-fail but origins OK — edge-only (fails=${failCount})`
+      );
+      tryHealPublicEdge(`public-majority-origins-ok fails=${failCount}`);
+    } else if (
+      origins.any &&
+      tryRevivePublicSites(
+        `probe-fails=${failCount};confirmed=${confirmedDown};nakusOriginDown=${origins.nakus};kluboOriginDown=${origins.klubo}`,
+        st
+      )
+    ) {
       for (const url of urls) {
         await checkOne(url, st);
       }
+    } else if (!origins.any && confirmedDown) {
+      // Public confirmed DOWN but loopback health OK → edge/CF, nie Next kill
+      console.log(
+        `[web-uptime] public confirmedDown but origins OK — edge-only (no revive)`
+      );
+      tryHealPublicEdge(`public-confirmed-origins-ok fails=${failCount}`);
     }
   }
 

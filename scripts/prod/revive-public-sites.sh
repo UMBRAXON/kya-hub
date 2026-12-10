@@ -75,23 +75,37 @@ step_nakus() {
   # Rovnako ako Klubo: zdravý :3002 = NEreštartovať.
   # 2026-11-17: unconditional restart + pkill ALL next-server zabíjal
   # tignum/portal/klubo → flaky umbraxon spúšťal revive → smyčka.
+  #
+  # ROOT 2026-12-10 (denný „web padol“): health NIKDY nie je `/` ani `/protein`.
+  # Homepage po cold start / pod loadom >12 s → false HTTP 000 → zbytočný
+  # lifecycle restart → ešte dlhší cold compile → owner vidí DOWN každý deň.
+  # SoT = /api/health (ľahké JSON), rovnako ako singleton 2026-12-09.
   local code
-  code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time "$PROBE_TIMEOUT" \
-    "http://127.0.0.1:3002/" 2>/dev/null || echo 000)
-  if [[ "$code" =~ ^2|^3 ]]; then
-    note "OK nakus already healthy (HTTP $code) — no restart"
+  # 12 s: light /api/health musí stihnúť aj pri event-loop tlaku; 5 s = false 000.
+  code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 12 \
+    "http://127.0.0.1:3002/api/health" 2>/dev/null || echo 000)
+  if [[ "$code" =~ ^2 ]]; then
+    note "OK nakus already healthy (api/health HTTP $code) — no restart"
     ok=$((ok + 1))
+    # soft warm homepage (nesmie rozhodovať o reštarte)
+    curl -sS -o /dev/null --max-time 25 "http://127.0.0.1:3002/" >>"$LOG" 2>&1 || true
     return
   fi
   local life="$NAKUS/scripts/nakus-web-lifecycle.sh"
   if [[ -x "$life" ]]; then
     # Root 2026-12-06: lifecycle lock serializuje build+start (nie mid-wipe `.next`).
     # Deti nesmú dediť revive flock fd 9.
+    # Root 2026-12-09: po failed restart NAJPRV re-check origin — false-negative
+    # health (starý /protein probe) spúšťal zbytočný build-restart → wipe .next.
+    # Build-restart LEN keď chýba BUILD_ID alebo 2. soft restart stále DOWN.
     if (exec 9>&-; bash "$life" restart) >>"$LOG" 2>&1; then
-      note "OK nakus lifecycle restart (was HTTP $code)"
+      note "OK nakus lifecycle restart (was api/health HTTP $code)"
       ok=$((ok + 1))
-    else
-      note "WARN nakus lifecycle restart failed — build-restart"
+    elif origin_health_ok; then
+      note "OK nakus origin healthy after soft-restart noise — skip build"
+      ok=$((ok + 1))
+    elif [[ ! -s "$NAKUS/.next/BUILD_ID" ]]; then
+      note "WARN missing BUILD_ID — build-restart"
       if (exec 9>&-; bash "$life" build-restart) >>"$LOG" 2>&1; then
         note "OK nakus lifecycle build-restart"
         ok=$((ok + 1))
@@ -99,11 +113,29 @@ step_nakus() {
         note "FAIL nakus lifecycle build-restart"
         fail=$((fail + 1))
       fi
+    else
+      note "WARN soft-restart failed — retry restart (no build yet)"
+      if (exec 9>&-; bash "$life" restart) >>"$LOG" 2>&1; then
+        note "OK nakus lifecycle restart (retry)"
+        ok=$((ok + 1))
+      elif origin_health_ok; then
+        note "OK nakus origin healthy after retry — skip build"
+        ok=$((ok + 1))
+      else
+        note "WARN still DOWN — last-resort build-restart"
+        if (exec 9>&-; bash "$life" build-restart) >>"$LOG" 2>&1; then
+          note "OK nakus lifecycle build-restart"
+          ok=$((ok + 1))
+        else
+          note "FAIL nakus lifecycle build-restart"
+          fail=$((fail + 1))
+        fi
+      fi
     fi
   elif [[ -x "$NAKUS/scripts/nakus-next-singleton.sh" ]]; then
     note "WARN lifecycle missing — fallback singleton"
     if (exec 9>&-; NAKUS_FORCE_RESTART=1 bash "$NAKUS/scripts/nakus-next-singleton.sh" restart) >>"$LOG" 2>&1; then
-      note "OK nakus singleton restart (was HTTP $code)"
+      note "OK nakus singleton restart (was api/health HTTP $code)"
       ok=$((ok + 1))
     else
       note "FAIL nakus singleton"
@@ -112,8 +144,9 @@ step_nakus() {
   else
     note "SKIP nakus singleton missing"
   fi
-  # warm homepage (loads Next into RAM)
-  curl -sS -o /dev/null --max-time "$PROBE_TIMEOUT" "http://127.0.0.1:3002/" >>"$LOG" 2>&1 || true
+  # Warm: najprv ľahký health, potom homepage s dlhším timeoutom (nie gate)
+  curl -sS -o /dev/null --max-time 8 "http://127.0.0.1:3002/api/health" >>"$LOG" 2>&1 || true
+  curl -sS -o /dev/null --max-time 25 "http://127.0.0.1:3002/" >>"$LOG" 2>&1 || true
 }
 
 step_klubo() {
@@ -164,7 +197,17 @@ probe_url() {
 
 step_probe() {
   sleep 3
-  probe_url "https://www.nakus.sk/" || probe_url "http://127.0.0.1:3002/" || true
+  # ROOT 2026-12-10: NaKus post-restart — najprv ľahký health (nie `/` s 12s).
+  # Public `/` timeout pri healthy origin = edge/cold, nie fail counter.
+  if probe_url "https://www.nakus.sk/api/health"; then
+    curl -sS -o /dev/null --max-time 25 -L "https://www.nakus.sk/" >>"$LOG" 2>&1 || true
+  elif origin_health_ok; then
+    note "OK nakus origin api/health (public edge soft)"
+    ok=$((ok + 1))
+    curl -sS -o /dev/null --max-time 25 -L "https://www.nakus.sk/" >>"$LOG" 2>&1 || true
+  else
+    probe_url "http://127.0.0.1:3002/api/health" || true
+  fi
   probe_url "https://www.klubo.sk/" || true
   probe_url "https://www.umbraxon.xyz/" || true
 }
@@ -207,7 +250,7 @@ break_stale_revive_lock() {
 }
 origin_health_ok() {
   local code
-  code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 5 \
+  code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 12 \
     "http://127.0.0.1:3002/api/health" 2>/dev/null || echo 000)
   [[ "$code" =~ ^2 ]]
 }
@@ -217,13 +260,16 @@ if ! flock -n 9; then
   if break_stale_revive_lock && flock -n 9; then
     log "OK took revive lock after stale break"
   else
-    log "SKIP revive — another instance holds $LOCK"
+    # ROOT 2026-12-10: peer drží lock = peer vlastní heal. Exit 75 pri
+    # mid-restart (health krátko 000) → autoheal busy_origin_down hluk.
+    # Stale lock rieši break_stale_revive_lock vyššie.
+    log "SKIP revive — another instance holds $LOCK (peer owns heal)"
     if origin_health_ok; then
-      log "SKIP ok — origin :3002 healthy"
-      exit 0
+      log "SKIP ok — origin :3002 healthy under peer lock"
+    else
+      log "SKIP wait — origin soft-down under peer lock (no parallel revive)"
     fi
-    log "SKIP fail — origin DOWN while lock held (exit 75)"
-    exit 75
+    exit 0
   fi
 fi
 write_revive_meta
