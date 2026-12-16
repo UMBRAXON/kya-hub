@@ -23,10 +23,11 @@
 | **CEO scorecard** | `ops:ceo-scorecard` · channel×segment×€ + /out + GSC + **product funnel** + demand gaps · pondelok pred weekly · `ceo-weekly-scorecard-latest.json` |
 | **Ops must-track** | `ops:product-performance` · `merchant-scorecard` · `price-position` · `assortment-coverage` · `demand-ledger` · **`ops:cite-ai-order-gaps`** · **`ops:propose-tight-race-cites`** · `/out?rk&src&ps` |
 | **Bing** | Auto denný OK · last **#67** (09.12) 100 URL · IndexNow 200 · cron 13:30 SK · `docs/BING-WEBMASTER-API.md` |
-| **GSC** | **#79 OK** · confirmed **658** · **#80 ready** `do_on=11.12` hub `gsc-batch-80-2026-12-10` (Ariel powder+protein PDP) · max 1×/24 h |
+| **Focus** | **krmivo #1** (€/kg + cross-shop) — owner 2026-12-16 lock |
+| **GSC** | **#81 = 10/11** (16.12) · Animonda `quota` → **81-retry** zajtra #1 · IndexNow 200 |
 | **IndexNow / Bing** | Po GSC OK: `npm run seo:indexnow:gsc`. Denný Bing API + IndexNow 13:30 SK. Weekly priority cron. Meta desc ≥~150. |
 | **Blog AI** | **`/blog/sto-prani-od-persilu-po-euro-za-pranie`** · `/blog/avivaz-4x-balenie-nie-lacnejsie` · `/blog/bella-happy-before-newborn-vs-new-born` · `/blog/masti-kremy-cena-za-gram` |
-| **Cite Engine** | **364** defs · tight-race **+14** (2026-12-10) · AI-fetch gaps 0 · `ops:propose-tight-race-cites` · organism GSC∩Bing |
+| **Cite Engine** | **412** defs · cite-map **411** · parser SoT `parse-answer-defs.cjs` · GSC SEG_PRIO **krmivo #1** |
 | **AI layer** | MCP **`nakus-mcp@1.3.3`** · Glama connector Healthy · servers Dockerfile `0d9bb0d` (owner Add Server) · Cite **342** · awesome-remote #4258 · `docs/AI-MCP.md` |
 | **Trading Advisor live** | `/marketing/downloads/trading-advisor-live/` · `npm run trading-advisor:live` · cron 03/09/15/21:15 UTC |
 | **Bing last** | **#67** (09.12) 100 URL · IndexNow 200 · hub `bing-batch-67-2026-12-09` · #68 dnes 13:30 SK |
@@ -36,7 +37,7 @@
 | **Dev.to** | **OFF** flagged 21.11 · `catalog/ops/.devto-disabled` · po unflag Creapure+Brit Puppy |
 | **PSI home** | Desktop **99/96/96/100** · Mobile **94/96/96/100 · LCP 1,1 s** (17.11; bolo 80 / LCP 5 s) |
 | **Web revive** | light **/api/health** (bez DB; counts=/api/stats) · gate 12s · peer lock exit 0 · NIKDY `/`/`/protein` · ROOT 2026-12-10 |
-| **Mem / OOM** | NaKus heap **2048** + `oom_adj=-800` · hub PM2 **2800M**/heap 2560 · bitcoind **3.5G** (`opt-kya-memcap`) · swap **4G** · mem-pressure */15+@reboot |
+| **Mem / OOM** | heap **2048** + `oom_adj=-800` · **soft-recycle ≥85%** (mem-pressure */15) · img max 8 · bitcoind 3.5G · swap 4G |
 | **Káva kapsule** | grams≠ks + NxM + DG dual + beans/form + multi-ean · **Coffeein house** Italy↔Košík · **GLS/AlzaBox zdarma do 6.12** · pairing kava WARN **70** |
 | **HF dataset** | `nakusSK/sk-unit-prices` · **220** rows live (18.11) · cron UTC 07:25 · `seo:hf-push` |
 | **PDP trust UX** | 2026-11-19: Prečo toto · share/WA · Balenie klame · freshness (bez retencie alerts) |
@@ -49,6 +50,7 @@
 | **Demand match** | `lib-demand-cite-match.cjs` — pin/landing/noise; covered≠propose_cite (2026-12-10) |
 | **Ďalší krok** | GSC #80 zajtra · Dogee WP |
 | **Pilulka** | **OFF 2026-12-06** — aff zamietnutý; purge secrets/shops/DB/partner/wave1; tombstone `DATA-SOURCES-PILULKA.md` |
+| **Tierra Verde** | **OFF 31.12.2026** — affiliate closed (Swimaholic); scheduled `tierraverde:offboard` cron 05:30 UTC 31.12. · live do vtedy |
 | **Krmivo null-EAN** | **2026-12-06** — nikdy na `krmivo-ean-*`; infer/detach → `krmivo-fp-…-uNn` · export **28856** |
 | **Share short link** | `https://www.nakus.sk/sh` → UTM `hr/mail/k26` (302) |
 | **Answer / AI** | `/odpoved/*` (**258**) · Hami 2/3/4 + Kendamil cluster · Splashers 4 / Stop&Protect 3 |
