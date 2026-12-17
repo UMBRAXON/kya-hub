@@ -24,10 +24,10 @@
 | **Ops must-track** | `ops:product-performance` · `merchant-scorecard` · `price-position` · `assortment-coverage` · `demand-ledger` · **`ops:cite-ai-order-gaps`** · **`ops:propose-tight-race-cites`** · `/out?rk&src&ps` |
 | **Bing** | Auto denný OK · last **#67** (09.12) 100 URL · IndexNow 200 · cron 13:30 SK · `docs/BING-WEBMASTER-API.md` |
 | **Focus** | **krmivo #1** (€/kg + cross-shop) — owner 2026-12-16 lock |
-| **GSC** | **#81 = 10/11** (16.12) · Animonda `quota` → **81-retry** zajtra #1 · IndexNow 200 |
+| **GSC** | **#81-retry 11/11 OK** (17.12) · IndexNow 200 · hub `gsc-batch-81-retry-2026-12-17` · lock cleared |
 | **IndexNow / Bing** | Po GSC OK: `npm run seo:indexnow:gsc`. Denný Bing API + IndexNow 13:30 SK. Weekly priority cron. Meta desc ≥~150. |
 | **Blog AI** | **`/blog/sto-prani-od-persilu-po-euro-za-pranie`** · `/blog/avivaz-4x-balenie-nie-lacnejsie` · `/blog/bella-happy-before-newborn-vs-new-born` · `/blog/masti-kremy-cena-za-gram` |
-| **Cite Engine** | **412** defs · cite-map **411** · parser SoT `parse-answer-defs.cjs` · GSC SEG_PRIO **krmivo #1** |
+| **Cite Engine** | **425** defs · cite-map **424** · parser SoT `parse-answer-defs.cjs` · GSC SEG_PRIO **krmivo #1** |
 | **AI layer** | MCP **`nakus-mcp@1.3.3`** · Glama connector Healthy · servers Dockerfile `0d9bb0d` (owner Add Server) · Cite **342** · awesome-remote #4258 · `docs/AI-MCP.md` |
 | **Trading Advisor live** | `/marketing/downloads/trading-advisor-live/` · `npm run trading-advisor:live` · cron 03/09/15/21:15 UTC |
 | **Bing last** | **#67** (09.12) 100 URL · IndexNow 200 · hub `bing-batch-67-2026-12-09` · #68 dnes 13:30 SK |
@@ -35,7 +35,7 @@
 | **Košík** | CJ export **322998** HTTP OK (2026-11-15) · nie 7641542 |
 | **Clean /out** | Scorecard len clean human (null-ref wave) · týždeň 36 out / CVR 8,3 % · cron 06:35 UTC tight-race |
 | **Dev.to** | **OFF** flagged 21.11 · `catalog/ops/.devto-disabled` · po unflag Creapure+Brit Puppy |
-| **PSI home** | Desktop **99/96/96/100** · Mobile **94/96/96/100 · LCP 1,1 s** (17.11; bolo 80 / LCP 5 s) |
+| **PSI home** | Mob **97–100** / Desk **100** · všetko 100 a11y/BP/SEO · Agent **3/3** (17.12) · lock: `PROJECT-CONTEXT` § PSI |
 | **Web revive** | light **/api/health** (bez DB; counts=/api/stats) · gate 12s · peer lock exit 0 · NIKDY `/`/`/protein` · ROOT 2026-12-10 |
 | **Mem / OOM** | heap **2048** + `oom_adj=-800` · **soft-recycle ≥85%** (mem-pressure */15) · img max 8 · bitcoind 3.5G · swap 4G |
 | **Káva kapsule** | grams≠ks + NxM + DG dual + beans/form + multi-ean · **Coffeein house** Italy↔Košík · **GLS/AlzaBox zdarma do 6.12** · pairing kava WARN **70** |
@@ -48,7 +48,7 @@
 | **Nov 2026 review** | 8 ord · €18,90 · AI 6/8 · GSC 2/270 · Bing 1/48 · confirmed 377→613 · Cite 208→257 · canvas `nakus-november-2026-review` |
 | **Carnilove** | **LIVE** 2026-12-09 · eHUB `a82b409e` · ship 40€ / Packeta 2€≤15kg / PPL 4€≤31kg · split_over_max · filter brand=carnilove |
 | **Demand match** | `lib-demand-cite-match.cjs` — pin/landing/noise; covered≠propose_cite (2026-12-10) |
-| **Ďalší krok** | GSC #80 zajtra · Dogee WP |
+| **Ďalší krok** | Dogee WP · ďalší GSC ≥18.12 (24 h) · Nutrend whey watch (1 shop) |
 | **Pilulka** | **OFF 2026-12-06** — aff zamietnutý; purge secrets/shops/DB/partner/wave1; tombstone `DATA-SOURCES-PILULKA.md` |
 | **Tierra Verde** | **OFF 31.12.2026** — affiliate closed (Swimaholic); scheduled `tierraverde:offboard` cron 05:30 UTC 31.12. · live do vtedy |
 | **Krmivo null-EAN** | **2026-12-06** — nikdy na `krmivo-ean-*`; infer/detach → `krmivo-fp-…-uNn` · export **28856** |
