@@ -111,9 +111,9 @@ rm_path /root/.android ".android"
 rm_path /root/.gradle/caches "gradle/caches"
 rm_path /root/.gradle/wrapper "gradle/wrapper"
 
-# --- Playwright browsers (regenerable: npx playwright install) ---
-rm_path /root/nakus-project/.playwright-browsers "nakus/.playwright-browsers"
-rm_path /root/klubo/.playwright-browsers "klubo/.playwright-browsers"
+# --- Playwright browsers: KEEP (runtime crawl/CF ingest).
+# ROOT 2026-12-20: mop ich mazal, hourly ensure ich znova stiahol → 85 % cyklus.
+# Regenerovať len ručne keď crawl padne na missing executable.
 
 # --- Next build cache (regenerable; live server files stay) ---
 rm_path /root/nakus-project/.next/cache "nakus/.next/cache"

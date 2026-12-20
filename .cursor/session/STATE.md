@@ -1,4 +1,28 @@
 # Session handoff — NAKUS / KYA-Hub
+
+## Posledná známa session (2026-12-20 · NaKus)
+- **Focus lock:** krmivo = #1 (owner 16.12).
+- **Dnes hotové:** disk cyklus ROOT FIX · `/` **80 %**. Cortex **attention**. fail2ban SSH live. **PacketStream zmazaný**. GSC #82 pending. **Vitamíny staging** konflikty vyriešené: audit strict pack 0 / sila 0 · fakty `vitaminy-ean-facts.csv` — **nie live**.
+- **Live:** `www.nakus.sk` Next `:3002` · `/api/health` 200 · pipeline healthy.
+- **Ďalší krok:** zajtra dokončiť — owner GSC #82 Request indexing → „prešli“; vitamíny live až „pusti live“. SSH: fail2ban stačí (owner 20.12 — heslo nevypínať).
+
+## Predchádzajúca session (2026-12-17 · NaKus)
+- **Focus lock:** krmivo = #1 (owner 16.12).
+- **Dnes hotové:** PSI homepage mob/desk gold + invarianty; Cite +13; **GSC #81-retry 11/11 OK** (owner potvrdené + commit/push); disk mop 80→75 % (teraz ~83 %); soft-recycle OOM (16.12).
+- **Live:** `www.nakus.sk` Next `:3002` · `/api/health` 200 · sync OK · pipeline healthy · Lead Cortex verdikt **watch** · open root **0**.
+- **Ďalší krok:** Dogee WP · ďalší GSC ≥18.12 (24 h) · Nutrend whey (1 shop) · disk watch · krmivo.
+
+- **2026-12-17:** PSI mobile GOLD **100**/100/100/100 · Desk **100** · Agent **3/3** · invarianty v PROJECT-CONTEXT § PSI (tap max-width, CV scope, format-sk TZ, motto sr-only, sneh).
+- **2026-12-17:** Cite wave +13 · defs **425** · map **424** · IndexNow 200 · thin_1shop Nutrend.
+- **2026-12-16:** Focus krmivo #1 · parse-answer-defs SoT · GSC #81 10/11 (Animonda quota) → 81-retry hub · OOM soft-recycle ≥85 %.
+- **2026-12-10:** Disk auto-mop ROOT — pressure-watch prah **93→80 %** · denný cleanup-disk 05:45 · ballast rozšírený.
+- **2026-12-10:** Disk reclaim **84→71 %** (~11 G) — MT4 Wine retired + unzip + ballast. Sites 200.
+- **2026-12-09:** Brit pairing OK po Mergado — krmivo C0 H0 W0 · 465 EAN SKU · 432 multi · Hypo∩Sustainable 0.
+- **2026-12-09:** Brit Mergado LIVE — 512 offers / 465 SKU · EN product_type ROOT FIX · eHUB 208b76df · web:up.
+- **2026-12-09:** Carnilove na webe — filter brand + savings refresh (10 788 / 42 shop) + krmivo 19 obchodov · web:up OK.
+- **2026-12-09:** Carnilove **LIVE** — pairing 113/113 EAN · 103 SKU na `/krmivo?brand=carnilove` · eHUB a82b409e · web:up OK.
+- **2026-12-09:** Server cleanup — PM2 zombies (mt4/news/wolfx/tignum) deleted · Android/rust1.79/playwright gone · tignum-proxy off · disk **75 %** · inventár `docs/SERVER-INVENTORY.md`. Mem scale ostáva live.
+- **2026-12-09:** Mem scale LIVE — swap **4G** · hub PM2 **2800M**/heap 2560 (~128 MB po reload) · NaKus heap 2048 · bitcoind **opt-kya-memcap** 3.5G · mem-pressure */15+@reboot · MemAvailable ~7.4 GiB · NaKus 200.
 - **2026-12-06:** Krmivo Cite AI max — **111** odpovedí · dry multi≥8 = **100 %** · IndexNow 200 · GSC #78 OK (ďalší batch ≥7.12). Web lifecycle lock live.
 - **2026-11-21:** GSC **#71 OK** · IndexNow 200 · GSC **#71+#71b OK** · IndexNow 200 · Bing auto dnes ~13:30 SK (#49 včera 100 URL).
 - **2026-11-20:** GSC **#71** (10 URL) · hub `gsc-batch-71-2026-11-20` · #70 void · Brit GF Puppy OK · čaká Request indexing → „prešli“.
@@ -36,7 +60,13 @@
 
 ## Rozpracované / ďalší krok
 
-### 👉 Tignum — Raise + Terms/Risk sync LIVE (2026-11-05)
+### 👉 NaKus (2026-12-17) — aktívne
+- **GSC #81-retry 11/11 OK** (owner) · lock cleared · ďalší batch ≥18.12 / „daj GSC“.
+- Dogee WhitePress (dogee.sk locked) · Nutrend whey watch (1 shop) · disk mop TG až ≥**85 %** (watch senzor od 80 %).
+- `shop:queue` top lieky24 (proven) — len ak gap fill; focus = krmivo nie pharmacy scrape.
+- Tierra Verde OFF schedule **31.12.2026** cron.
+
+### Tignum — Raise + Terms/Risk sync LIVE (2026-11-05)
 - `/raise` Trust UX + `/terms` `/risk` = exact refund + buckets + #trust-escrow.
 - F6 stále ~2 SOL raz mainnet.
 
@@ -1543,3 +1573,144 @@
 - **Ukončená:** 2026-12-03T14:27:03Z na kya-node-01
 - **Ukončená:** 2026-12-03T14:27:03Z na kya-node-01
 - **Ukončená:** 2026-12-03T14:27:03Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-06T20:15:39Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:06Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T13:56:45Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-09T15:07:31Z na kya-node-01
+- **Ukončená:** 2026-12-10T08:58:25Z na kya-node-01
+- **Ukončená:** 2026-12-10T08:58:25Z na kya-node-01
+- **Ukončená:** 2026-12-10T08:58:25Z na kya-node-01
+- **Ukončená:** 2026-12-10T08:58:25Z na kya-node-01
+- **Ukončená:** 2026-12-10T08:58:25Z na kya-node-01
+- **Ukončená:** 2026-12-10T08:58:25Z na kya-node-01
+- **Ukončená:** 2026-12-10T10:41:48Z na kya-node-01
+- **Ukončená:** 2026-12-10T10:41:48Z na kya-node-01
+- **Ukončená:** 2026-12-10T10:41:48Z na kya-node-01
+- **Ukončená:** 2026-12-10T10:41:48Z na kya-node-01
+- **Ukončená:** 2026-12-10T10:41:48Z na kya-node-01
+- **Ukončená:** 2026-12-10T10:41:48Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T13:28:49Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-10T20:42:30Z na kya-node-01
+- **Ukončená:** 2026-12-14T06:54:09Z na kya-node-01
+- **Ukončená:** 2026-12-14T06:56:37Z na kya-node-01
+- **Ukončená:** 2026-12-14T10:41:54Z na kya-node-01
+- **Ukončená:** 2026-12-14T10:41:54Z na kya-node-01
+- **Ukončená:** 2026-12-14T10:41:54Z na kya-node-01
+- **Ukončená:** 2026-12-16T10:22:26Z na kya-node-01
+- **Ukončená:** 2026-12-16T10:22:26Z na kya-node-01
+- **Ukončená:** 2026-12-16T10:22:26Z na kya-node-01
+- **Ukončená:** 2026-12-16T10:22:26Z na kya-node-01
+- **Ukončená:** 2026-12-17T10:02:11Z na kya-node-01
+- **Ukončená:** 2026-12-17T10:37:17Z na kya-node-01
+- **Ukončená:** 2026-12-17T10:37:17Z na kya-node-01
+- **Ukončená:** 2026-12-17T10:37:17Z na kya-node-01
+- **Ukončená:** 2026-12-17T10:37:17Z na kya-node-01
+- **Ukončená:** 2026-12-17T10:37:17Z na kya-node-01
+- **Ukončená:** 2026-12-17T11:15:11Z na kya-node-01
+- **Ukončená:** 2026-12-17T11:29:20Z na kya-node-01
+- **Ukončená:** 2026-12-17T11:32:03Z na kya-node-01
+- **Ukončená:** 2026-12-17T11:32:56Z na kya-node-01
+- **Ukončená:** 2026-12-17T11:33:18Z na kya-node-01
+- **Ukončená:** 2026-12-17T11:43:10Z na kya-node-01
+- **Ukončená:** 2026-12-17T12:01:20Z na kya-node-01
+- **Ukončená:** 2026-12-17T12:01:20Z na kya-node-01
+- **Ukončená:** 2026-12-17T12:01:20Z na kya-node-01
+- **Ukončená:** 2026-12-17T12:01:20Z na kya-node-01
+- **Ukončená:** 2026-12-20T14:04:14Z na kya-node-01

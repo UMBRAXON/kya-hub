@@ -22,7 +22,7 @@ KYA_ROOT="${KYA_ROOT:-/root/kya-hub}"
 TMP_MAX_AGE_DAYS="${TMP_MAX_AGE_DAYS:-3}"
 ALBY_LOG_MAX_AGE_DAYS="${ALBY_LOG_MAX_AGE_DAYS:-7}"
 JOURNAL_MAX_SIZE="${JOURNAL_MAX_SIZE:-150M}"
-DISK_WARN_PCT="${DISK_WARN_PCT:-80}"
+DISK_WARN_PCT="${DISK_WARN_PCT:-85}"
 
 mkdir -p "$(dirname "$LOG_FILE")"
 
@@ -192,9 +192,16 @@ remove_path "${KYA_ROOT}/portal/.next/cache" "portal .next/cache"
 remove_path "/root/klubo/.next/cache" "klubo .next/cache"
 
 # --- Emergency (≥85%): Gradle -all (bin stačí), staré cursor-agent verzie ---
+# Pressure watch (cron */15) spúšťa full ballast reclaim už od 93 %.
 DISK_EMERGENCY_PCT="${DISK_EMERGENCY_PCT:-85}"
 if [[ "$DISK_PCT" -ge "$DISK_EMERGENCY_PCT" ]]; then
     log "emergency reclaim (disk ${DISK_PCT}% ≥ ${DISK_EMERGENCY_PCT}%)"
+    BALLAST="/root/kya-hub/scripts/disk-reclaim-ballast.sh"
+    if [[ -x "$BALLAST" && "$DRY_RUN" != "1" ]]; then
+        bash "$BALLAST" || log "disk-reclaim-ballast failed (non-fatal)"
+    elif [[ -x "$BALLAST" && "$DRY_RUN" == "1" ]]; then
+        DRY_RUN=1 bash "$BALLAST" || true
+    fi
     # Gradle wrapper: keep *-bin, drop *-all (~500+ MiB)
     if [[ -d /root/.gradle/wrapper/dists ]]; then
         for d in /root/.gradle/wrapper/dists/gradle-*-all; do
@@ -248,6 +255,13 @@ if [[ -d /root/.pm2/logs ]]; then
     while IFS= read -r -d '' f; do
         remove_path "$f" "pm2 log $(basename "$f")"
     done < <(find /root/.pm2/logs -type f \( -name '*.gz' -o -name '*__20*' \) -mtime +30 -print0 2>/dev/null)
+fi
+
+# Swap compact — only if outside night window (script skips 00–08 UTC unless FORCE=1).
+# Dedicated cron 08/12/16/20:35 UTC does the real work; here = opportunistic after disk free.
+SWAP_RECLAIM="${KYA_ROOT}/scripts/ops/reclaim-swap.sh"
+if [[ -x "$SWAP_RECLAIM" && "$DRY_RUN" != "1" ]]; then
+  bash "$SWAP_RECLAIM" || log "swap reclaim skipped/failed (non-fatal)"
 fi
 
 AFTER="$(bytes_used_root)"

@@ -5,8 +5,9 @@
 # Cron každých 15 min:
 #   */15 * * * * /root/kya-hub/scripts/disk-pressure-watch.sh >> /var/log/kyahub-disk-pressure.log 2>&1
 #
-# Ak / ≥ THRESHOLD_PCT (default **80**): spustí disk-reclaim-ballast.sh (len allowlist).
-# Root 2026-12-10: default 93 bolo príliš neskoro — owner musel ručne reclaimovať pri 84–85 %.
+# Ak / ≥ THRESHOLD_PCT (default **85**): spustí disk-reclaim-ballast.sh (len allowlist).
+# Root 2026-12-10: 93 % bolo príliš neskoro. 2026-12-20 owner: prah **80→85** —
+# disk sedí 80–83 % ako baseline → mop+TG každých ~2 h (noise). Cortex watch ostáva ≥80 %.
 # Cortex `disk_watch`/`disk_high` = senzor; **tento watch = výkonný auto-clean**.
 # Cooldown: default 2 h (nech nebeží každých 15 min). FORCE=1 alebo CRITICAL (≥90) prepíše.
 # Telegram: rovnaké TELEGRAM_* z /root/kya-hub/.env ako health-alert.
@@ -18,7 +19,7 @@
 # ============================================================================
 set -euo pipefail
 
-THRESHOLD_PCT="${THRESHOLD_PCT:-80}"
+THRESHOLD_PCT="${THRESHOLD_PCT:-85}"
 CRITICAL_PCT="${CRITICAL_PCT:-90}"
 COOLDOWN_SEC="${COOLDOWN_SEC:-7200}"
 FORCE="${FORCE:-0}"
