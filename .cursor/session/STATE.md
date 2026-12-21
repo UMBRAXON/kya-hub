@@ -1,10 +1,18 @@
 # Session handoff — NAKUS / KYA-Hub
 
-## Posledná známa session (2026-12-20 · NaKus)
+## Posledná známa session (2026-12-21 · NaKus)
+- **Focus lock:** krmivo = #1 (owner 16.12).
+- **Dnes hotové:** **GSC #82 11/11 OK** · IndexNow **200** · confirmed **701**. **Cite AI-fetch +7**. **Vitamíny LIVE** `/vitaminy` €/kus · 7 876 / 2 620 cross · homepage 62 602 · rail hneď za vlhčenými utierkami · päta · savings 14 % · Cite hub + 2 SKU · IndexNow 200. web:up.
+- **Live:** `www.nakus.sk` Next `:3002` · `/api/health` 200 · `/vitaminy` 200 · pipeline healthy.
+- **WhatsApp CTA:** tmavý text na zelenej (kontrast). Cite + PDP.
+- **Vianočná čiapka LIVE** hlavička + päta · lock rovnaký ako beanie · pack `christmas-edition/` · zimná beanie uložená.
+- **Ďalší krok:** krmivo Cite/index. Ďalší GSC Request indexing až po 24 h. Prášky nie.
+
+## Predchádzajúca session (2026-12-20 · NaKus)
 - **Focus lock:** krmivo = #1 (owner 16.12).
 - **Dnes hotové:** disk cyklus ROOT FIX · `/` **80 %**. Cortex **attention**. fail2ban SSH live. **PacketStream zmazaný**. GSC #82 pending. **Vitamíny staging** konflikty vyriešené: audit strict pack 0 / sila 0 · fakty `vitaminy-ean-facts.csv` — **nie live**.
 - **Live:** `www.nakus.sk` Next `:3002` · `/api/health` 200 · pipeline healthy.
-- **Ďalší krok:** zajtra dokončiť — owner GSC #82 Request indexing → „prešli“; vitamíny live až „pusti live“. SSH: fail2ban stačí (owner 20.12 — heslo nevypínať).
+- **Ďalší krok:** owner GSC #82 Request indexing → „prešli“; vitamíny live až „pusti live“. SSH: heslo ostáva; fail2ban **1/2 h**; permanent DENY `77.239.124.0/24` + `82.165.251.107`. Rescue: `/ops/ssh-rescue` + token v `.secrets`.
 
 ## Predchádzajúca session (2026-12-17 · NaKus)
 - **Focus lock:** krmivo = #1 (owner 16.12).

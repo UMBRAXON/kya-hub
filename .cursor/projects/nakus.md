@@ -6,11 +6,13 @@
 | **Live** | `www.nakus.sk` → Next `:3002` (homepage = porovnávač, nie Vite) |
 | **North star** | **Monopol:** €/kus·€/kg·€/pranie + doprava (landed). Heureka = cena balenia. Nie klon. Rule `nakus-unit-monopoly.mdc` |
 | **Dáta** | XML first; scraping fallback |
-| **Lead Cortex** | **V4** · ROOT GATE · **W_policy registry** (`ops:lead-policy`) · `ops:lead-brief` · cron 07:20 · `LEAD-CORTEX.md` |
+| **Lead Cortex** | **V4** · ROOT GATE · **W_policy 10/10** (`ops:lead-policy`, vrátane `breach_watch_policy`) · `ops:lead-brief` · cron 07:20 · `LEAD-CORTEX.md` |
 | **Disk** | Auto mop ≥**85 %** · Playwright KEEP + Chromium opt-in · B2B tar symlink na HC volume · `DISK-RECLAIM.md` |
+| **SSH rescue** | fail2ban 1/2 h · lockout z novej IP → `https://www.nakus.sk/ops/ssh-rescue?k=TOKEN` · token `/root/.secrets/ssh-rescue-token` |
+| **Breach watch** | cron */1 `kya-hub/.../breach-watch.sh` · cudzie SSH = TG + ban · kľúče/docker/port · session sa nezabíja |
 | **Kontext** | Lead brief (+ cases) → `PROJECT-CONTEXT` → `PROJECT-LOG` → `pipeline:health` |
-| **Live segmenty** | 22 · +`/ustna-voda` (€/ml) · +`/zubna-pasta` · SoT `catalog-categories.ts` · `audit:segment-wiring` |
-| **Vitamíny** | **STAGING 2026-12-20** · DB `vitaminy` 14 259 / 3 090 cross · €/kus · pairing strict pack 0 / sila 0 · fakty `catalog/vitaminy-ean-facts.csv` · `vitaminy:staging-ingest` + `audit:vitaminy-pairing` · **nie live** kým owner „pusti live“ |
+| **Live segmenty** | **23** · +`/vitaminy` (€/kus) · +`/ustna-voda` (€/ml) · SoT `catalog-categories.ts` · `audit:segment-wiring` |
+| **Vitamíny** | **LIVE 2026-12-21** `/vitaminy` €/kus · 7 876 / 16 shop / 2 620 cross · rail hneď za vlhčenými utierkami · export `npm run export:vitaminy` · cron 05:28 UTC · Cite hub + Zinok 90 + GS 130 · pack split 4 drží identity |
 | **Pairing** | **2026-12-05 C0 H0 WARN 1** · TrueLife `2x náhradná hlavica` pieces fix · kreatín EAN guard · root-fix ledger |
 | **Eng. štandard** | `root-cause-engineering.mdc` alwaysApply — žiadne náplasti; root pred editom; 2-step pri veľkom prepise |
 | **Deploy UI** | `NAKUS_FORCE_RESTART=1 npm run web:up` (+ auto warmup hubov; `NAKUS_SKIP_WARM=1` skip) |
@@ -24,11 +26,11 @@
 | **Ops must-track** | `ops:product-performance` · `merchant-scorecard` · `price-position` · `assortment-coverage` · `demand-ledger` · **`ops:cite-ai-order-gaps`** · **`ops:propose-tight-race-cites`** · `/out?rk&src&ps` |
 | **Bing** | Auto denný OK · last **#67** (09.12) 100 URL · IndexNow 200 · cron 13:30 SK · `docs/BING-WEBMASTER-API.md` |
 | **Focus** | **krmivo #1** (€/kg + cross-shop) — owner 2026-12-16 lock |
-| **GSC** | **#82 pending** (20.12) · hub `gsc-batch-82-2026-12-20` · čaká Request indexing → „prešli“ · last OK **#81-retry 11/11** (17.12) · confirmed **690** |
+| **GSC** | **#82 11/11 OK** (21.12) · IndexNow 200 · hub `gsc-batch-82-2026-12-20` · confirmed **701** · lock cleared · ďalší batch až po 24 h |
 | **Krmivo EAN** | identity = platný GS1 check digit · dummy GTIN nikdy merge/GSC PDP · picker `merchant_count` |
 | **IndexNow / Bing** | Po GSC OK: `npm run seo:indexnow:gsc`. Denný Bing API + IndexNow 13:30 SK. Weekly priority cron. Meta desc ≥~150. |
 | **Blog AI** | **`/blog/sto-prani-od-persilu-po-euro-za-pranie`** · `/blog/avivaz-4x-balenie-nie-lacnejsie` · `/blog/bella-happy-before-newborn-vs-new-born` · `/blog/masti-kremy-cena-za-gram` |
-| **Cite Engine** | **425** defs · cite-map **424** · parser SoT `parse-answer-defs.cjs` · GSC SEG_PRIO **krmivo #1** |
+| **Cite Engine** | **434** defs · cite-map **449** · parser SoT `parse-answer-defs.cjs` · GSC SEG_PRIO **krmivo #1** · vitamíny hub + 2 SKU |
 | **AI layer** | MCP **`nakus-mcp@1.3.3`** · Glama connector Healthy · servers Dockerfile `0d9bb0d` (owner Add Server) · Cite **342** · awesome-remote #4258 · `docs/AI-MCP.md` |
 | **Trading Advisor live** | `/marketing/downloads/trading-advisor-live/` · `npm run trading-advisor:live` · cron 03/09/15/21:15 UTC |
 | **ICVIP Gemini pack** | **v6.14** `/marketing/downloads/icvip-gemini-pack-v6.14/` · ODHAD na knôte · Fib H = range high |
@@ -42,15 +44,15 @@
 | **Mem / OOM** | heap **2048** + `oom_adj=-800` · **soft-recycle ≥85%** (mem-pressure */15) · img max 8 · bitcoind 3.5G · swap 4G |
 | **Káva kapsule** | grams≠ks + NxM + DG dual + beans/form + multi-ean · **Coffeein house** Italy↔Košík · **GLS/AlzaBox zdarma do 6.12** · pairing kava WARN **70** |
 | **HF dataset** | `nakusSK/sk-unit-prices` · **220** rows live (18.11) · cron UTC 07:25 · `seo:hf-push` |
-| **PDP trust UX** | 2026-11-19: Prečo toto · share/WA · Balenie klame · freshness (bez retencie alerts) |
+| **PDP trust UX** | 2026-11-19: Prečo toto · share/WA · Balenie klame · freshness (bez retencie alerts). WA CTA 2026-12-21: tmavý text `#052e16` na `#25d366` (biela bola 1,98:1) |
 | **Mobile UX** | Search portal + `nk-header__end` · Dr.Max CF: EAN-safe rescue + direct img bypass (2026-12-01) |
-| **Winter UI** | Sneh + beanie ON · live = CSS overlay (`WINTER_BEANIE_LOCK` −54/76/1/−19) na originál mark + `/brand/winter/hat-beanie.svg` · pack `marketing/templates/winter-edition/` |
+| **Winter UI** | Sneh ON · live čiapka = **vianočná** (`CHRISTMAS_HAT_ENABLED`) overlay lock −54/76/1/−19 · `/brand/christmas/hat-beanie-christmas.svg` · pack `christmas-edition/` · zimná beanie ostáva v `winter-edition/` |
 | **RajaPack** | **LIVE** CJ **325792** · papier 6 · `/papier` · ship 10/200 € bez DPH · cron 04:26 |
 | **WhitePress PR** | **dogee.sk locked** (owner 2026-12-03) · WP id **26512** · ~€30,80 · krmivo €/kg → `/krmivo` · brief `docs/marketing/PR-LINKBUILDING-BRIEF.md` |
 | **Nov 2026 review** | 8 ord · €18,90 · AI 6/8 · GSC 2/270 · Bing 1/48 · confirmed 377→613 · Cite 208→257 · canvas `nakus-november-2026-review` |
 | **Carnilove** | **LIVE** 2026-12-09 · eHUB `a82b409e` · ship 40€ / Packeta 2€≤15kg / PPL 4€≤31kg · split_over_max · filter brand=carnilove |
 | **Demand match** | `lib-demand-cite-match.cjs` — pin/landing/noise; covered≠propose_cite (2026-12-10) |
-| **Ďalší krok** | Owner GSC #82 Request indexing → „prešli“ → IndexNow · krmivo Cite/index |
+| **Ďalší krok** | krmivo Cite/index · ďalší GSC až po 24 h · vitamíny live, prášky nie |
 | **Pilulka** | **OFF 2026-12-06** — aff zamietnutý; purge secrets/shops/DB/partner/wave1; tombstone `DATA-SOURCES-PILULKA.md` |
 | **Tierra Verde** | **OFF 31.12.2026** — affiliate closed (Swimaholic); scheduled `tierraverde:offboard` cron 05:30 UTC 31.12. · live do vtedy |
 | **Krmivo null-EAN** | **2026-12-06** — nikdy na `krmivo-ean-*`; infer/detach → `krmivo-fp-…-uNn` · export **28856** |
